@@ -1,0 +1,54 @@
+name: Phase 1 Probe (Reachability & Malayalam OCR)
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: on-the-record
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tesseract with Malayalam traineddata
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-mal tesseract-ocr-eng
+          tesseract --list-langs
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements.txt
+
+      - name: Run health check and PDF link finder
+        continue-on-error: true
+        run: python pipeline/health_and_find.py
+
+      - name: Run Malayalam OCR probe (up to 3 PDFs)
+        continue-on-error: true
+        run: python pipeline/ocr_probe.py
+
+      - name: Commit updated state files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "chore(probe): record Phase 1 reachability and OCR probe state"
+            git push
+          fi
