@@ -65,5 +65,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore(daily): index Kerala Assembly answers and rebuild shards"
+            git pull --rebase origin main
             git push
           fi

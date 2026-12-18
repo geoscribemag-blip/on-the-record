@@ -76,15 +76,20 @@ def _detect_type(text: str) -> str:
 
 
 def _detect_date(text: str) -> str | None:
-    m = re.search(r"(\d{4}[-_]\d{2}[-_]\d{2})", text)
+    # Starred/Unstarred Answer filenames first: s00031-011226-03-16.pdf (DDMMYY before session-assembly)
+    m_ans = re.search(r"\b(?:us|s|u)(\d+)-(\d{2})(\d{2})(\d{2})-\d+-\d+\b", text, flags=re.IGNORECASE)
+    if m_ans:
+        _, dd, mm, yy = m_ans.groups()
+        if 1 <= int(dd) <= 31 and 1 <= int(mm) <= 12:
+            return f"20{yy}-{mm}-{dd}"
+    m = re.search(r"(?<!\d)(19\d{2}|20\d{2})[-_](\d{2})[-_](\d{2})(?!\d)", text)
     if m:
-        return m.group(1).replace("_", "-")
-    m = re.search(r"(\d{2})[-_.](\d{2})[-_.](\d{4})", text)
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.search(r"(?<!\d)(\d{2})[-_.](\d{2})[-_.](19\d{2}|20\d{2})(?!\d)", text)
     if m:
         dd, mm, yyyy = m.groups()
         return f"{yyyy}-{mm}-{dd}"
-    # Starred/Unstarred Answer filenames: s00031-011226-03-16.pdf or us_011226(...)
-    m = re.search(r"(?:^|/|[-_])(?:us|s|sq|usq)?\d*[_\-]?(\d{2})(\d{2})(\d{2})\b", text, flags=re.IGNORECASE)
+    m = re.search(r"\b(?:us|s|sq|usq)[_\-](\d{2})(\d{2})(\d{2})\b", text, flags=re.IGNORECASE)
     if m:
         dd, mm, yy = m.groups()
         if 1 <= int(dd) <= 31 and 1 <= int(mm) <= 12 and 18 <= int(yy) <= 35:
