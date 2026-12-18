@@ -1,4 +1,4 @@
-"""Step 1 (Phase 1): Check Assembly site reachability and discover PDF links."""
+"""Daily step 1: Check Assembly site reachability and collect prioritized PDF queue."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from parse_meta import is_legislative_noise, parse_path
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "pipeline" / "config.json"
 STATE_DIR = ROOT / "state"
@@ -18,9 +20,30 @@ HEALTH_PATH = STATE_DIR / "health.json"
 PROCESSED_PATH = STATE_DIR / "processed.json"
 QUEUE_PATH = STATE_DIR / "queue.json"
 
-FOLLOW_KEYWORDS = ("kla", "session", "proceedings", "question", "calling", "submission")
-MAX_DEEP_PAGES = 40
+FOLLOW_KEYWORDS = (
+    "kla",
+    "session",
+    "proceed",
+    "question",
+    "qns",
+    "calling",
+    "submis",
+    "answer",
+    "edited",
+    "unedited",
+    "business",
+    "ses",
+)
+MAX_DEEP_PAGES = 45
 REQUEST_TIMEOUT = 30
+
+TYPE_PRIORITY = {
+    "Question Hour": 0,
+    "Calling Attention": 1,
+    "Submission": 2,
+    "Proceedings": 3,
+    "Other": 4,
+}
 
 
 def load_json(path: Path, default):
@@ -55,9 +78,11 @@ def extract_links(html: str, page_url: str, allowed_host: str) -> tuple[list[str
             continue
 
         path_lower = (parsed.path + "?" + parsed.query).lower()
-        if parsed.path.lower().endswith(".pdf") or ".pdf" in path_lower:
+        if parsed.path.lower().endswith(".pdf"):
             pdfs.append(abs_url)
-        elif any(kw in path_lower for kw in FOLLOW_KEYWORDS):
+        elif any(kw in path_lower for kw in FOLLOW_KEYWORDS) and not path_lower.endswith(
+            (".jpg", ".jpeg", ".png", ".css", ".js", ".mp4")
+        ):
             follow.append(abs_url)
 
     return pdfs, follow
@@ -68,14 +93,18 @@ def main() -> int:
     health = load_json(HEALTH_PATH, {})
     processed = set(load_json(PROCESSED_PATH, []))
 
-    base_url = config.get("base_url", "https://www.niyamasabha.nic.in/")
+    base_url = config.get("base_url", "https://www.niyamasabha.org/")
     listing_urls = list(dict.fromkeys(config.get("listing_urls", []) + config.get("session_folders", [])))
-    ua = config.get("user_agent", "NavarekhaOnTheRecord/0.1 (+https://navarekha.in)")
-    delay = float(config.get("delay_seconds", 5))
+    ua = config.get("user_agent", "NavarekhaOnTheRecord/1.0 (+https://navarekha.in)")
+    delay = float(config.get("delay_seconds", 2))
 
-    headers = {"User-Agent": ua, "Accept": "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8"}
     session = requests.Session()
-    session.headers.update(headers)
+    session.headers.update(
+        {
+            "User-Agent": ua,
+            "Accept": "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
+        }
+    )
 
     checked_at = datetime.now(timezone.utc).isoformat()
     health_check = {
@@ -91,24 +120,21 @@ def main() -> int:
     t0 = time.monotonic()
     try:
         resp = session.get(base_url, timeout=REQUEST_TIMEOUT, allow_redirects=True)
-        elapsed_ms = round((time.monotonic() - t0) * 1000)
         health_check.update(
             {
                 "reachable": 200 <= resp.status_code < 400,
                 "status_code": resp.status_code,
-                "elapsed_ms": elapsed_ms,
+                "elapsed_ms": round((time.monotonic() - t0) * 1000),
                 "final_url": resp.url,
             }
         )
     except Exception as exc:
-        elapsed_ms = round((time.monotonic() - t0) * 1000)
-        health_check["elapsed_ms"] = elapsed_ms
+        health_check["elapsed_ms"] = round((time.monotonic() - t0) * 1000)
         health_check["error"] = f"{type(exc).__name__}: {exc}"
 
     print(
         f"[health] {base_url} -> reachable={health_check['reachable']} "
-        f"status={health_check['status_code']} elapsed={health_check['elapsed_ms']}ms "
-        f"err={health_check['error']}"
+        f"status={health_check['status_code']} ({health_check['elapsed_ms']}ms)"
     )
 
     discovered_pdfs: list[str] = []
@@ -118,22 +144,22 @@ def main() -> int:
     listing_errors: list[dict] = []
     listing_results: list[dict] = []
 
-    for lurl in listing_urls:
+    for i, lurl in enumerate(listing_urls):
         if lurl in visited_pages:
             continue
         visited_pages.add(lurl)
-        host = urlparse(lurl).netloc
-        time.sleep(delay if len(visited_pages) > 1 else 0)
+        if i > 0:
+            time.sleep(delay)
         try:
             t_req = time.monotonic()
             r = session.get(lurl, timeout=REQUEST_TIMEOUT, allow_redirects=True)
             ms = round((time.monotonic() - t_req) * 1000)
-            eff_host = urlparse(r.url).netloc or host
+            eff_host = urlparse(r.url).netloc or urlparse(lurl).netloc
             pdfs, follow = ([], [])
             if r.ok and "html" in (r.headers.get("Content-Type") or "").lower():
                 pdfs, follow = extract_links(r.text, r.url, eff_host)
             for p in pdfs:
-                if p not in seen_pdfs:
+                if p not in seen_pdfs and not is_legislative_noise(p):
                     seen_pdfs.add(p)
                     discovered_pdfs.append(p)
             for f in follow:
@@ -142,19 +168,16 @@ def main() -> int:
             listing_results.append(
                 {
                     "url": lurl,
-                    "final_url": r.url,
                     "status_code": r.status_code,
                     "elapsed_ms": ms,
                     "pdfs_here": len(pdfs),
                     "follow_candidates": len(follow),
                 }
             )
-            print(f"[listing] {lurl} -> status={r.status_code} ({ms}ms) pdfs={len(pdfs)} follow={len(follow)}")
+            print(f"[listing] {lurl} -> {r.status_code} ({ms}ms) pdfs={len(pdfs)} follow={len(follow)}")
         except Exception as exc:
             listing_errors.append({"url": lurl, "error": f"{type(exc).__name__}: {exc}"})
-            print(f"[listing] {lurl} -> ERROR: {type(exc).__name__}: {exc}")
 
-    # Follow one level deep up to MAX_DEEP_PAGES
     deep_fetched = 0
     for durl, dhost in deep_candidates:
         if deep_fetched >= MAX_DEEP_PAGES:
@@ -170,17 +193,23 @@ def main() -> int:
                 eff_host = urlparse(r.url).netloc or dhost
                 pdfs, _ = extract_links(r.text, r.url, eff_host)
                 for p in pdfs:
-                    if p not in seen_pdfs:
+                    if p not in seen_pdfs and not is_legislative_noise(p):
                         seen_pdfs.add(p)
                         discovered_pdfs.append(p)
-                print(f"[deep {deep_fetched}] {durl} -> status={r.status_code} pdfs={len(pdfs)}")
+                print(f"[deep {deep_fetched}] {durl} -> {r.status_code} pdfs={len(pdfs)}")
         except Exception as exc:
             listing_errors.append({"url": durl, "error": f"{type(exc).__name__}: {exc}"})
-            print(f"[deep {deep_fetched}] {durl} -> ERROR: {type(exc).__name__}: {exc}")
 
+    # Prioritize Question Hour, Calling Attention & Submission ahead of general Proceedings
     new_links = [u for u in discovered_pdfs if u not in processed]
+    new_links.sort(key=lambda u: (TYPE_PRIORITY.get(parse_path(u)["type"], 9), -(parse_path(u)["assembly"] or 0), u))
+
     zero_runs = int(health.get("zero_link_runs", 0))
     zero_runs = zero_runs + 1 if len(discovered_pdfs) == 0 else 0
+
+    alarms = health.get("alarms", {})
+    alarms["site_blocked"] = not bool(health_check["reachable"])
+    alarms["layout_changed"] = zero_runs >= 2
 
     health.update(
         {
@@ -193,6 +222,7 @@ def main() -> int:
             "new_links": len(new_links),
             "sample_links": discovered_pdfs[:10],
             "zero_link_runs": zero_runs,
+            "alarms": alarms,
         }
     )
 

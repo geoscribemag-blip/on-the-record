@@ -1,16 +1,23 @@
 {
-  "base_url": "https://www.niyamasabha.nic.in/",
+  "base_url": "https://www.niyamasabha.org/",
   "listing_urls": [
-    "https://www.niyamasabha.nic.in/",
-    "https://www.niyamasabha.nic.in/index.php/questions/index",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_qns_pdf.htm",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/us_qns_pdf.htm",
+    "https://www.niyamasabha.org/codes/business.htm",
+    "https://www.niyamasabha.org/codes/16kla/session_3/16kla_3ses_answers.htm",
+    "https://www.niyamasabha.org/codes/16kla/session_3/16kla_3ses_questions.htm",
+    "https://www.niyamasabha.org/codes/15kla_proceedings.sessions%20.htm",
+    "https://www.niyamasabha.org/codes/14kla_proceedings.sessions.htm",
     "https://www.niyamasabha.org/"
   ],
-  "session_folders": [],
-  "user_agent": "NavarekhaOnTheRecord/0.1 (+https://navarekha.in; aadilmsquiz@gmail.com)",
-  "delay_seconds": 5,
+  "session_folders": [
+    "https://www.niyamasabha.org/codes/16kla_previous%20sessions%20.htm",
+    "https://www.niyamasabha.org/codes/15kla_previous%20sessions.htm"
+  ],
+  "user_agent": "NavarekhaOnTheRecord/1.0 (+https://navarekha.in/on-the-record/; aadilmsquiz@gmail.com)",
+  "delay_seconds": 2,
   "page_budget": 300,
-  "probe_pdf_limit": 3,
-  "probe_page_cap": 30,
   "ocr_dpi": 300,
-  "ocr_lang": "mal+eng"
+  "ocr_lang": "mal+eng",
+  "low_confidence_threshold": 70
 }

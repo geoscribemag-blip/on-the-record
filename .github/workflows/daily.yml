@@ -1,0 +1,65 @@
+name: Daily On the Record Pipeline
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      page_budget:
+        description: 'Max PDF pages to OCR in this run'
+        required: false
+        default: '300'
+
+concurrency:
+  group: on-the-record
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tesseract with Malayalam traineddata
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-mal tesseract-ocr-eng curl
+          mkdir -p /tmp/tessdata
+          cp -r /usr/share/tesseract-ocr/*/tessdata/* /tmp/tessdata/ || true
+          curl -fsSL --retry 2 -o /tmp/tessdata/mal.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/mal.traineddata || true
+          echo "TESSDATA_PREFIX=/tmp/tessdata" >> "$GITHUB_ENV"
+          tesseract --list-langs
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements.txt
+
+      - name: Check Assembly site health and collect new PDFs
+        continue-on-error: true
+        run: python pipeline/health_and_find.py
+
+      - name: OCR within page budget and rebuild changed session shards
+        continue-on-error: true
+        run: python pipeline/ocr_and_shard.py --page-budget "${{ inputs.page_budget || '300' }}"
+
+      - name: Commit updated state and site shards in one commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/ site/data/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(daily): index Kerala Assembly PDFs and rebuild shards"
+            git push
+          fi

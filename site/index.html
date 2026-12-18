@@ -3,17 +3,351 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>On the Record — Navarekha (Coming Soon)</title>
+  <title>On the Record — Kerala Assembly Promises &amp; Proceedings Search · Navarekha</title>
+  <meta name="description" content="Searchable open-source archive of ministerial answers, promises, Question Hour, and Calling Attention records from the Kerala Legislative Assembly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400..700&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: Georgia, serif; max-width: 680px; margin: 4rem auto; padding: 0 1.25rem; background: #F8F9FA; color: #162638; line-height: 1.6; }
-    h1 { margin-bottom: 0.4rem; }
-    code { font-family: ui-monospace, monospace; background: #EDF2F7; padding: 0.1rem 0.35rem; }
+    :root {
+      --bg-page: #F8F9FA;
+      --bg-wash: #EDF2F7;
+      --bg-card: #F9FBFD;
+      --bg-tint: #DCE6F1;
+      --border: #CBD6E2;
+      --border-strong: #9FB1C4;
+      --ink: #162638;
+      --ink-sec: #435366;
+      --muted: #64748B;
+      --brick: #B54434;
+      --ochre: #9E7226;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Anek Malayalam', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg-page); color: var(--ink-sec); font-family: var(--sans); line-height: 1.65; overflow-x: clip; }
+    .container { width: min(1140px, calc(100% - 2rem)); margin-inline: auto; min-width: 0; }
+    .topbar { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 0.75rem 0; }
+    .topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { text-decoration: none; color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
+    .brand small { display: block; font-family: var(--mono); font-size: 0.7rem; color: var(--brick); font-weight: 600; }
+    .nav-links { display: flex; gap: 1rem; align-items: center; font-family: var(--mono); font-size: 0.78rem; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a:hover { color: var(--brick); text-decoration: underline; }
+    .hero { padding: 2rem 0 1.75rem; border-bottom: 1px solid var(--border); background: var(--bg-wash); }
+    .eyebrow { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ochre); font-weight: 600; }
+    h1 { font-family: var(--serif); color: var(--ink); font-size: clamp(1.9rem, 3vw, 2.7rem); margin: 0.3rem 0 0.55rem; line-height: 1.15; }
+    .sub { max-width: 66ch; margin: 0 0 1.2rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 0.75rem 0.9rem; min-width: 0; }
+    .stat-box span { display: block; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; color: var(--ochre); font-weight: 600; }
+    .stat-box strong { display: block; font-family: var(--serif); font-size: 1.55rem; color: var(--ink); margin-top: 0.15rem; }
+    .main { padding: 1.75rem 0 3.5rem; }
+    .search-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 1.15rem; margin-bottom: 1.25rem; }
+    .search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; }
+    input[type="search"], select { width: 100%; min-width: 0; padding: 0.58rem 0.78rem; font-family: var(--sans); font-size: 0.95rem; color: var(--ink); background: var(--bg-page); border: 1px solid var(--border); border-radius: 2px; }
+    .btn { appearance: none; border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 0.58rem 1.05rem; border-radius: 2px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .btn--outline { background: var(--bg-page); color: var(--ink); border-color: var(--border-strong); }
+    .btn--brick { background: var(--brick); border-color: var(--brick); color: #fff; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0; align-items: center; }
+    .chip-lbl { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .chip { appearance: none; border: 1px solid var(--border); background: var(--bg-page); color: var(--ink-sec); padding: 0.24rem 0.58rem; font-family: var(--sans); font-size: 0.78rem; border-radius: 2px; cursor: pointer; }
+    .chip:hover, .chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .filters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin-top: 0.8rem; }
+    .filter-col label { display: block; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+    .progress-wrap { margin-top: 0.85rem; }
+    .progress-track { height: 8px; background: var(--bg-wash); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+    .progress-bar { height: 100%; background: var(--ink); width: 0%; transition: width 0.2s ease; }
+    .progress-txt { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-top: 0.25rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; }
+    .results-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.75rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+    .results-list { display: grid; gap: 0.8rem; }
+    .res-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 1rem 1.1rem; min-width: 0; }
+    .res-top { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; margin-bottom: 0.45rem; }
+    .badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.16rem 0.5rem; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; border-radius: 2px; border: 1px solid var(--border); background: var(--bg-tint); color: var(--ink); }
+    .badge--warn { background: #F7EAE8; color: var(--brick); border-color: #E2BEB8; }
+    .badge--ok { background: #EDF2F7; color: var(--ink); }
+    .res-title { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); margin: 0 0 0.35rem; }
+    .res-snippet { font-size: 0.94rem; color: var(--ink-sec); margin: 0 0 0.65rem; white-space: pre-line; overflow-wrap: anywhere; }
+    .res-snippet mark { background: #F4E3B2; color: var(--ink); padding: 0 0.15rem; }
+    .res-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .full-page-box { margin-top: 0.75rem; padding: 0.8rem; background: var(--bg-page); border: 1px solid var(--border); border-radius: 2px; font-size: 0.88rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow-y: auto; }
+    @media (max-width: 760px) {
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: minmax(0, 1fr); }
+      .search-row { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
-  <h1>On the Record — Coming Soon</h1>
-  <p>A searchable archive of ministerial commitments from Kerala Legislative Assembly Question Hour, Calling Attention, and Submissions — built by <a href="https://navarekha.in">Navarekha</a>.</p>
-  <p><em>Phase 1 active:</em> Reachability check and Malayalam Tesseract OCR quality probe.</p>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="./index.html">ON THE RECORD <small>കേരള നിയമസഭാ രേഖാശേഖരം · NAVAREKHA</small></a>
+      <nav class="nav-links">
+        <a href="./index.html">Search Archive</a>
+        <a href="./health.html">Pipeline Health</a>
+        <a href="https://navarekha.in/">Navarekha.in ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">OPEN-SOURCE LEGISLATIVE ACCOUNTABILITY</span>
+      <h1>On the Record — Assembly Commitments &amp; Proceedings</h1>
+      <p class="sub">Search Malayalam &amp; English OCR transcripts of Kerala Legislative Assembly Question Hour answers, Calling Attention notices, Submissions, and session proceedings—with per-page confidence scores and direct links to the official Niyamasabha PDFs.</p>
+      <div class="stats-row">
+        <div class="stat-box"><span>Indexed PDFs</span><strong id="st-docs">—</strong></div>
+        <div class="stat-box"><span>Pages OCR'd</span><strong id="st-pages">—</strong></div>
+        <div class="stat-box"><span>Session Shards</span><strong id="st-shards">—</strong></div>
+        <div class="stat-box"><span>Mean OCR Confidence</span><strong id="st-conf">—</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="container">
+      <div class="search-card">
+        <div class="search-row">
+          <input type="search" id="q-input" placeholder="Search promises, topics, speakers (e.g., വിഴിഞ്ഞം, Vizhinjam, KIIFB, വന്യജീവി, pension)..." />
+          <button type="button" class="btn" id="search-btn">Search Selected</button>
+        </div>
+
+        <div class="chips">
+          <span class="chip-lbl">Try:</span>
+          <button type="button" class="chip" data-q="വിഴിഞ്ഞം">വിഴിഞ്ഞം</button>
+          <button type="button" class="chip" data-q="KIIFB">KIIFB</button>
+          <button type="button" class="chip" data-q="വന്യജീവി">വന്യജീവി</button>
+          <button type="button" class="chip" data-q="കുടിവെള്ളം">കുടിവെള്ളം</button>
+          <button type="button" class="chip" data-q="പെൻഷൻ">പെൻഷൻ</button>
+          <button type="button" class="chip" data-q="Chief Minister">Chief Minister</button>
+        </div>
+
+        <div class="filters-grid">
+          <div class="filter-col">
+            <label for="f-assembly">Assembly</label>
+            <select id="f-assembly"><option value="">All Assemblies</option></select>
+          </div>
+          <div class="filter-col">
+            <label for="f-shard">Session Shard</label>
+            <select id="f-shard"><option value="">All Matching Shards</option></select>
+          </div>
+          <div class="filter-col">
+            <label for="f-type">Proceeding Type</label>
+            <select id="f-type">
+              <option value="">All Types</option>
+              <option value="Question Hour">Question Hour</option>
+              <option value="Calling Attention">Calling Attention</option>
+              <option value="Submission">Submission</option>
+              <option value="Proceedings">Proceedings</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips" style="margin-top:0.85rem;justify-content:space-between;">
+          <button type="button" class="btn btn--brick" id="search-all-btn">Search Everything (Stream All Shards)</button>
+          <span class="chip-lbl" id="manifest-stamp">Loading manifest...</span>
+        </div>
+
+        <div class="progress-wrap" id="prog-wrap" hidden>
+          <div class="progress-track"><div class="progress-bar" id="prog-bar"></div></div>
+          <div class="progress-txt"><span id="prog-lbl">Loading shards...</span><span id="prog-pct">0%</span></div>
+        </div>
+      </div>
+
+      <div class="results-head">
+        <span id="res-summary">Enter a keyword or choose a session to inspect indexed pages.</span>
+        <a href="./health.html" style="color:var(--ink);">View 4-Alarm Pipeline Health →</a>
+      </div>
+
+      <div class="results-list" id="res-list"></div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var DATA_BASE = window.OTR_DATA_BASE || './data';
+      var manifest = null;
+      var shardCache = new Map();
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function highlightSnippet(text, query) {
+        var clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!query) return esc(clean.slice(0, 320)) + (clean.length > 320 ? '…' : '');
+        var idx = clean.toLowerCase().indexOf(query.toLowerCase());
+        var start = idx > 80 ? idx - 80 : 0;
+        var slice = (start > 0 ? '…' : '') + clean.slice(start, start + 340) + (start + 340 < clean.length ? '…' : '');
+        var re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+        return esc(slice).replace(re, '<mark>$1</mark>');
+      }
+
+      async function fetchJson(file) {
+        var r = await fetch(DATA_BASE.replace(/\/$/, '') + '/' + file);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return await r.json();
+      }
+
+      async function loadManifest() {
+        manifest = await fetchJson('manifest.json');
+        document.getElementById('st-docs').textContent = manifest.total_docs;
+        document.getElementById('st-pages').textContent = manifest.total_pages;
+        document.getElementById('st-shards').textContent = manifest.shards.length;
+        document.getElementById('st-conf').textContent = manifest.mean_confidence + '%';
+        document.getElementById('manifest-stamp').textContent = 'Updated: ' + String(manifest.generated_at || '').slice(0, 16).replace('T', ' ') + ' UTC';
+
+        var assemblies = Array.from(new Set(manifest.shards.map(function (s) { return s.assembly; }).filter(Boolean))).sort(function (a, b) { return b - a; });
+        var aSel = document.getElementById('f-assembly');
+        assemblies.forEach(function (a) {
+          var o = document.createElement('option');
+          o.value = String(a);
+          o.textContent = a + 'th KLA';
+          aSel.appendChild(o);
+        });
+        populateShardSelect();
+      }
+
+      function populateShardSelect() {
+        if (!manifest) return;
+        var aVal = document.getElementById('f-assembly').value;
+        var sSel = document.getElementById('f-shard');
+        var cur = sSel.value;
+        sSel.innerHTML = '<option value="">All Matching Shards</option>';
+        manifest.shards.filter(function (s) {
+          return !aVal || String(s.assembly || '') === aVal;
+        }).forEach(function (s) {
+          var o = document.createElement('option');
+          o.value = s.id;
+          o.textContent = s.label + ' (' + s.doc_count + ' docs, ' + s.page_count + 'p)';
+          sSel.appendChild(o);
+        });
+        if (cur) sSel.value = cur;
+      }
+
+      async function runSearch(streamAll) {
+        if (!manifest) return;
+        var q = document.getElementById('q-input').value.trim();
+        var aVal = document.getElementById('f-assembly').value;
+        var shardVal = document.getElementById('f-shard').value;
+        var typeVal = document.getElementById('f-type').value;
+
+        var targetShards = streamAll
+          ? manifest.shards
+          : manifest.shards.filter(function (s) {
+              if (shardVal && s.id !== shardVal) return false;
+              if (aVal && String(s.assembly || '') !== aVal) return false;
+              if (typeVal && s.types && s.types.indexOf(typeVal) === -1) return false;
+              return true;
+            });
+
+        var progWrap = document.getElementById('prog-wrap');
+        var progBar = document.getElementById('prog-bar');
+        var progLbl = document.getElementById('prog-lbl');
+        var progPct = document.getElementById('prog-pct');
+        progWrap.hidden = targetShards.length === 0;
+
+        var docsLoaded = [];
+        for (var i = 0; i < targetShards.length; i++) {
+          var sh = targetShards[i];
+          var pct = Math.round(((i + 1) / targetShards.length) * 100);
+          progLbl.textContent = 'Streaming shard ' + (i + 1) + ' / ' + targetShards.length + ': ' + sh.label;
+          progPct.textContent = pct + '%';
+          progBar.style.width = pct + '%';
+          if (!shardCache.has(sh.file)) {
+            shardCache.set(sh.file, await fetchJson(sh.file));
+          }
+          var shardData = shardCache.get(sh.file);
+          docsLoaded = docsLoaded.concat(shardData.docs || []);
+        }
+
+        var hits = [];
+        var lowThresh = manifest.low_confidence_threshold || 70;
+        docsLoaded.forEach(function (doc) {
+          if (typeVal && doc.type !== typeVal) return;
+          (doc.pages || []).forEach(function (pg) {
+            if (!q) {
+              if (pg.n === 1) hits.push({ doc: doc, page: pg });
+            } else {
+              var hay = (doc.title + '\n' + pg.text).toLowerCase();
+              if (hay.indexOf(q.toLowerCase()) !== -1) hits.push({ doc: doc, page: pg });
+            }
+          });
+        });
+
+        document.getElementById('res-summary').textContent =
+          hits.length + ' matching page(s) across ' + targetShards.length + ' shard(s)';
+
+        var listEl = document.getElementById('res-list');
+        if (!hits.length) {
+          listEl.innerHTML = '<div class="res-card">No matching pages in the selected shards yet.</div>';
+          return;
+        }
+
+        listEl.innerHTML = hits.slice(0, 80).map(function (h, idx) {
+          var d = h.doc;
+          var p = h.page;
+          var low = p.confidence < lowThresh;
+          return (
+            '<article class="res-card">' +
+              '<div class="res-top">' +
+                '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;">' +
+                  '<span class="badge">' + esc(d.type) + '</span>' +
+                  (d.assembly ? '<span class="badge">' + esc(d.assembly) + 'th KLA' + (d.session ? ' · S' + esc(d.session) : '') + '</span>' : '') +
+                  (d.date ? '<span class="badge">' + esc(d.date) + '</span>' : '') +
+                  '<span class="badge">Page ' + p.n + ' / ' + d.page_count + '</span>' +
+                '</div>' +
+                (low
+                  ? '<span class="badge badge--warn">Low confidence (' + Math.round(p.confidence) + '%) — check original PDF</span>'
+                  : '<span class="badge badge--ok">OCR ' + Math.round(p.confidence) + '%</span>') +
+              '</div>' +
+              '<h3 class="res-title">' + esc(d.title) + '</h3>' +
+              '<p class="res-snippet">' + highlightSnippet(p.text, q) + '</p>' +
+              '<div class="res-actions">' +
+                (d.url && d.url.indexOf('http') === 0
+                  ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer" class="btn">Open Original PDF ↗</a>'
+                  : '<span class="badge">' + esc(d.url) + '</span>') +
+                '<button type="button" class="btn btn--outline toggle-page-btn" data-idx="' + idx + '">View full page text</button>' +
+              '</div>' +
+              '<div class="full-page-box" id="fp-' + idx + '" hidden>' + esc(p.text) + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('f-assembly').addEventListener('change', function () {
+        populateShardSelect();
+        runSearch(false);
+      });
+      document.getElementById('f-shard').addEventListener('change', function () { runSearch(false); });
+      document.getElementById('f-type').addEventListener('change', function () { runSearch(false); });
+      document.getElementById('search-btn').addEventListener('click', function () { runSearch(false); });
+      document.getElementById('search-all-btn').addEventListener('click', function () { runSearch(true); });
+      document.getElementById('q-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') runSearch(false);
+      });
+      document.querySelectorAll('.chip[data-q]').forEach(function (c) {
+        c.addEventListener('click', function () {
+          document.getElementById('q-input').value = c.getAttribute('data-q');
+          runSearch(true);
+        });
+      });
+      document.getElementById('res-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('.toggle-page-btn');
+        if (!btn) return;
+        var box = document.getElementById('fp-' + btn.getAttribute('data-idx'));
+        if (box) {
+          box.hidden = !box.hidden;
+          btn.textContent = box.hidden ? 'View full page text' : 'Hide full page text';
+        }
+      });
+
+      loadManifest().then(function () { runSearch(false); }).catch(function (err) {
+        document.getElementById('manifest-stamp').textContent = 'Dataset pending initial workflow run (' + err.message + ')';
+      });
+    })();
+  </script>
 </body>
 </html>
