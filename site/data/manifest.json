@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-18T08:12:15.617776+00:00",
+  "total_docs": 35,
+  "total_pages": 99,
+  "mean_confidence": 93.4,
+  "low_confidence_threshold": 70.0,
+  "low_confidence_pages": 1,
+  "low_confidence_page_pct": 1.0,
+  "shards": [
+    {
+      "id": "16kla_s3",
+      "file": "16kla_s3.json",
+      "label": "16th KLA · Session 3",
+      "assembly": 16,
+      "session": 3,
+      "types": [
+        "Question Hour"
+      ],
+      "doc_count": 35,
+      "page_count": 99,
+      "size_bytes": 474811,
+      "mean_confidence": 93.4
+    }
+  ]
+}
