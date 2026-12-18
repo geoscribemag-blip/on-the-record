@@ -1,4 +1,4 @@
-"""Daily step 1: Check Assembly site reachability and collect prioritized PDF queue."""
+"""Daily step 1: Check Assembly site reachability and collect prioritized Q&A Answer & Proceedings URLs."""
 
 from __future__ import annotations
 
@@ -21,29 +21,23 @@ PROCESSED_PATH = STATE_DIR / "processed.json"
 QUEUE_PATH = STATE_DIR / "queue.json"
 
 FOLLOW_KEYWORDS = (
+    "qns/html",
+    "ans",
+    "s_",
+    "u_",
+    "us_",
     "kla",
     "session",
     "proceed",
     "question",
-    "qns",
     "calling",
     "submis",
     "answer",
     "edited",
     "unedited",
-    "business",
-    "ses",
 )
 MAX_DEEP_PAGES = 45
 REQUEST_TIMEOUT = 30
-
-TYPE_PRIORITY = {
-    "Question Hour": 0,
-    "Calling Attention": 1,
-    "Submission": 2,
-    "Proceedings": 3,
-    "Other": 4,
-}
 
 
 def load_json(path: Path, default):
@@ -59,6 +53,25 @@ def load_json(path: Path, default):
 def save_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def url_priority(url: str) -> tuple[int, int, str]:
+    low = url.lower()
+    meta = parse_path(url)
+    # 0: Individual Written Ministerial Answer PDFs (/ans/s000... & /ans/u000...)
+    if "/ans/" in low:
+        return (0 if "/ans/s" in low else 1, -(meta["assembly"] or 0), url)
+    # 2: Short Notice Q&A PDFs
+    if "shortnotice" in low:
+        return (2, -(meta["assembly"] or 0), url)
+    # 3: Calling Attention & Submissions
+    if meta["type"] in ("Calling Attention", "Submission"):
+        return (3, -(meta["assembly"] or 0), url)
+    # 4: Question Hour packets
+    if meta["type"] == "Question Hour":
+        return (4, -(meta["assembly"] or 0), url)
+    # 5: Proceedings
+    return (5, -(meta["assembly"] or 0), url)
 
 
 def extract_links(html: str, page_url: str, allowed_host: str) -> tuple[list[str], list[str]]:
@@ -96,7 +109,7 @@ def main() -> int:
     base_url = config.get("base_url", "https://www.niyamasabha.org/")
     listing_urls = list(dict.fromkeys(config.get("listing_urls", []) + config.get("session_folders", [])))
     ua = config.get("user_agent", "NavarekhaOnTheRecord/1.0 (+https://navarekha.in)")
-    delay = float(config.get("delay_seconds", 2))
+    delay = float(config.get("delay_seconds", 1.2))
 
     session = requests.Session()
     session.headers.update(
@@ -132,11 +145,6 @@ def main() -> int:
         health_check["elapsed_ms"] = round((time.monotonic() - t0) * 1000)
         health_check["error"] = f"{type(exc).__name__}: {exc}"
 
-    print(
-        f"[health] {base_url} -> reachable={health_check['reachable']} "
-        f"status={health_check['status_code']} ({health_check['elapsed_ms']}ms)"
-    )
-
     discovered_pdfs: list[str] = []
     seen_pdfs: set[str] = set()
     visited_pages: set[str] = set()
@@ -159,7 +167,7 @@ def main() -> int:
             if r.ok and "html" in (r.headers.get("Content-Type") or "").lower():
                 pdfs, follow = extract_links(r.text, r.url, eff_host)
             for p in pdfs:
-                if p not in seen_pdfs and not is_legislative_noise(p):
+                if p not in seen_pdfs and not is_legislative_noise(p) and parse_path(p)["type"] != "Other":
                     seen_pdfs.add(p)
                     discovered_pdfs.append(p)
             for f in follow:
@@ -174,9 +182,12 @@ def main() -> int:
                     "follow_candidates": len(follow),
                 }
             )
-            print(f"[listing] {lurl} -> {r.status_code} ({ms}ms) pdfs={len(pdfs)} follow={len(follow)}")
+            print(f"[listing] {lurl} -> {r.status_code} pdfs={len(pdfs)} follow={len(follow)}")
         except Exception as exc:
             listing_errors.append({"url": lurl, "error": f"{type(exc).__name__}: {exc}"})
+
+    # Prioritize deep-crawling qns/html/*.html answer pages first!
+    deep_candidates.sort(key=lambda pair: (0 if "/qns/html/" in pair[0].lower() else 1, pair[0]))
 
     deep_fetched = 0
     for durl, dhost in deep_candidates:
@@ -193,16 +204,15 @@ def main() -> int:
                 eff_host = urlparse(r.url).netloc or dhost
                 pdfs, _ = extract_links(r.text, r.url, eff_host)
                 for p in pdfs:
-                    if p not in seen_pdfs and not is_legislative_noise(p):
+                    if p not in seen_pdfs and not is_legislative_noise(p) and parse_path(p)["type"] != "Other":
                         seen_pdfs.add(p)
                         discovered_pdfs.append(p)
                 print(f"[deep {deep_fetched}] {durl} -> {r.status_code} pdfs={len(pdfs)}")
         except Exception as exc:
             listing_errors.append({"url": durl, "error": f"{type(exc).__name__}: {exc}"})
 
-    # Prioritize Question Hour, Calling Attention & Submission ahead of general Proceedings
     new_links = [u for u in discovered_pdfs if u not in processed]
-    new_links.sort(key=lambda u: (TYPE_PRIORITY.get(parse_path(u)["type"], 9), -(parse_path(u)["assembly"] or 0), u))
+    new_links.sort(key=url_priority)
 
     zero_runs = int(health.get("zero_link_runs", 0))
     zero_runs = zero_runs + 1 if len(discovered_pdfs) == 0 else 0
@@ -220,7 +230,7 @@ def main() -> int:
             "deep_pages_checked": deep_fetched,
             "links_found": len(discovered_pdfs),
             "new_links": len(new_links),
-            "sample_links": discovered_pdfs[:10],
+            "sample_links": new_links[:10],
             "zero_link_runs": zero_runs,
             "alarms": alarms,
         }

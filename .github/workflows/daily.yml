@@ -6,9 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       page_budget:
-        description: 'Max PDF pages to OCR in this run'
+        description: 'Max PDF pages to process in this run'
         required: false
         default: '300'
+      max_pdfs:
+        description: 'Max PDFs to process per run'
+        required: false
+        default: '45'
 
 concurrency:
   group: on-the-record
@@ -48,18 +52,18 @@ jobs:
         continue-on-error: true
         run: python pipeline/health_and_find.py
 
-      - name: OCR within page budget and rebuild changed session shards
+      - name: Extract native Unicode or run OCR fallback and rebuild changed shards
         continue-on-error: true
-        run: python pipeline/ocr_and_shard.py --page-budget "${{ inputs.page_budget || '300' }}"
+        run: python pipeline/ocr_and_shard.py --page-budget "${{ inputs.page_budget || '300' }}" --max-pdfs "${{ inputs.max_pdfs || '45' }}"
 
       - name: Commit updated state and site shards in one commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/ site/data/
+          git add -A state/ site/data/
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(daily): index Kerala Assembly PDFs and rebuild shards"
+            git commit -m "chore(daily): index Kerala Assembly answers and rebuild shards"
             git push
           fi
