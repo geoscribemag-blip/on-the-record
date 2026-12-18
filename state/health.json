@@ -1,1 +1,92 @@
-{}
+{
+  "last_run_at": "2026-12-18T07:16:13.179015+00:00",
+  "reachability": {
+    "checked_at": "2026-12-18T07:16:13.179015+00:00",
+    "base_url": "https://www.niyamasabha.nic.in/",
+    "reachable": false,
+    "status_code": null,
+    "elapsed_ms": 30274,
+    "final_url": null,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.niyamasabha.nic.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.niyamasabha.nic.in', port=443) at 0x7fa429d2af10>, 'Connection to www.niyamasabha.nic.in timed out. (connect timeout=30)'))"
+  },
+  "listing_results": [
+    {
+      "url": "https://www.niyamasabha.org/",
+      "final_url": "https://www.niyamasabha.org/",
+      "status_code": 200,
+      "elapsed_ms": 1945,
+      "pdfs_here": 19,
+      "follow_candidates": 9
+    }
+  ],
+  "listing_errors": [
+    {
+      "url": "https://www.niyamasabha.nic.in/",
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.niyamasabha.nic.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.niyamasabha.nic.in', port=443) at 0x7fa429d2bd90>, 'Connection to www.niyamasabha.nic.in timed out. (connect timeout=30)'))"
+    },
+    {
+      "url": "https://www.niyamasabha.nic.in/index.php/questions/index",
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.niyamasabha.nic.in', port=443): Max retries exceeded with url: /index.php/questions/index (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.niyamasabha.nic.in', port=443) at 0x7fa429d30c50>, 'Connection to www.niyamasabha.nic.in timed out. (connect timeout=30)'))"
+    }
+  ],
+  "deep_pages_checked": 8,
+  "links_found": 61,
+  "new_links": 61,
+  "sample_links": [
+    "https://www.niyamasabha.org/codes/15kla/Question%20Notice.pdf",
+    "https://www.niyamasabha.org/codes/16kla/3rd%20session%20prorogation.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/Statutory%20Resolution-09-12-2026.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/The%20Constitution%20(One%20Hundred%20and%20Thirty-second%20Amendment)%20Bill,%202026-%20As%20introduced%20in%20Lok%20Sabha%20(Eng).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/The%20Constitution(One%20Hundred%20and%20Thirty-second%20Amendment)%20Bill%202026-As%20passed%20by%20both%20Houses(Eng)-1.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/The%20Delimitation%20Bill,%202026-As%20passed%20by%20the%20Houses(Eng).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/The%20UT%20Laws%20(Amendment)%20Bill%202026-As%20passed%20by%20the%20Houses(English).pdf",
+    "https://www.niyamasabha.org/codes/16kla/bulletins/Part-2/Bulletin%20part%202%20No.128.pdf",
+    "https://www.niyamasabha.org/codes/15kla/Media%20Pass%20Application%202026-28.pdf",
+    "https://www.niyamasabha.org/codes/15kla/madhyamangalkkulla%20ariyippu.pdf"
+  ],
+  "zero_link_runs": 0,
+  "ocr_probe": {
+    "ran_at": "2026-12-18T07:19:11.895990+00:00",
+    "dpi": 300,
+    "lang": "mal+eng",
+    "results": [
+      {
+        "url": "https://www.niyamasabha.org/codes/15kla/Question%20Notice.pdf",
+        "cache_file": "state/ocr_cache/915b95db8902c1dd.json",
+        "title": "Question Notice",
+        "type": "Question Hour",
+        "assembly": 15,
+        "session": null,
+        "pages_processed": 2,
+        "total_pdf_pages": 2,
+        "mean_confidence": 63.23,
+        "elapsed_seconds": 9.13
+      },
+      {
+        "url": "https://www.niyamasabha.org/codes/16kla/3rd%20session%20prorogation.pdf",
+        "cache_file": "state/ocr_cache/9b54b8ee399e0bd4.json",
+        "title": "3rd session prorogation",
+        "type": "Other",
+        "assembly": 16,
+        "session": null,
+        "pages_processed": 2,
+        "total_pdf_pages": 2,
+        "mean_confidence": 88.75,
+        "elapsed_seconds": 9.61
+      },
+      {
+        "url": "https://www.niyamasabha.org/codes/16kla/session_3/Statutory%20Resolution-09-12-2026.pdf",
+        "cache_file": "state/ocr_cache/24e706436301f1e1.json",
+        "title": "Statutory Resolution-09-12-2026",
+        "type": "Other",
+        "assembly": 16,
+        "session": 3,
+        "pages_processed": 1,
+        "total_pdf_pages": 1,
+        "mean_confidence": 92.63,
+        "elapsed_seconds": 7.05
+      }
+    ],
+    "errors": []
+  }
+}
