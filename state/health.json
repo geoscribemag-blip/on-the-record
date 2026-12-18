@@ -1,48 +1,101 @@
 {
-  "last_run_at": "2026-12-18T07:16:13.179015+00:00",
+  "last_run_at": "2026-12-18T07:33:09.646480+00:00",
   "reachability": {
-    "checked_at": "2026-12-18T07:16:13.179015+00:00",
-    "base_url": "https://www.niyamasabha.nic.in/",
-    "reachable": false,
-    "status_code": null,
-    "elapsed_ms": 30274,
-    "final_url": null,
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.niyamasabha.nic.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.niyamasabha.nic.in', port=443) at 0x7fa429d2af10>, 'Connection to www.niyamasabha.nic.in timed out. (connect timeout=30)'))"
+    "checked_at": "2026-12-18T07:27:54.150152+00:00",
+    "base_url": "https://www.niyamasabha.org/",
+    "reachable": true,
+    "status_code": 200,
+    "elapsed_ms": 2413,
+    "final_url": "https://www.niyamasabha.org/",
+    "error": null
   },
   "listing_results": [
     {
-      "url": "https://www.niyamasabha.org/",
-      "final_url": "https://www.niyamasabha.org/",
+      "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_qns_pdf.htm",
       "status_code": 200,
-      "elapsed_ms": 1945,
-      "pdfs_here": 19,
-      "follow_candidates": 9
-    }
-  ],
-  "listing_errors": [
-    {
-      "url": "https://www.niyamasabha.nic.in/",
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.niyamasabha.nic.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.niyamasabha.nic.in', port=443) at 0x7fa429d2bd90>, 'Connection to www.niyamasabha.nic.in timed out. (connect timeout=30)'))"
+      "elapsed_ms": 234,
+      "pdfs_here": 13,
+      "follow_candidates": 2
     },
     {
-      "url": "https://www.niyamasabha.nic.in/index.php/questions/index",
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.niyamasabha.nic.in', port=443): Max retries exceeded with url: /index.php/questions/index (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.niyamasabha.nic.in', port=443) at 0x7fa429d30c50>, 'Connection to www.niyamasabha.nic.in timed out. (connect timeout=30)'))"
+      "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/us_qns_pdf.htm",
+      "status_code": 200,
+      "elapsed_ms": 1212,
+      "pdfs_here": 9,
+      "follow_candidates": 2
+    },
+    {
+      "url": "https://www.niyamasabha.org/codes/business.htm",
+      "status_code": 200,
+      "elapsed_ms": 1288,
+      "pdfs_here": 10,
+      "follow_candidates": 17
+    },
+    {
+      "url": "https://www.niyamasabha.org/codes/16kla/session_3/16kla_3ses_answers.htm",
+      "status_code": 200,
+      "elapsed_ms": 1240,
+      "pdfs_here": 0,
+      "follow_candidates": 7
+    },
+    {
+      "url": "https://www.niyamasabha.org/codes/16kla/session_3/16kla_3ses_questions.htm",
+      "status_code": 200,
+      "elapsed_ms": 1498,
+      "pdfs_here": 0,
+      "follow_candidates": 10
+    },
+    {
+      "url": "https://www.niyamasabha.org/codes/15kla_proceedings.sessions%20.htm",
+      "status_code": 200,
+      "elapsed_ms": 1255,
+      "pdfs_here": 0,
+      "follow_candidates": 17
+    },
+    {
+      "url": "https://www.niyamasabha.org/codes/14kla_proceedings.sessions.htm",
+      "status_code": 200,
+      "elapsed_ms": 1233,
+      "pdfs_here": 7,
+      "follow_candidates": 15
+    },
+    {
+      "url": "https://www.niyamasabha.org/",
+      "status_code": 200,
+      "elapsed_ms": 1224,
+      "pdfs_here": 19,
+      "follow_candidates": 11
+    },
+    {
+      "url": "https://www.niyamasabha.org/codes/16kla_previous%20sessions%20.htm",
+      "status_code": 200,
+      "elapsed_ms": 1266,
+      "pdfs_here": 0,
+      "follow_candidates": 6
+    },
+    {
+      "url": "https://www.niyamasabha.org/codes/15kla_previous%20sessions.htm",
+      "status_code": 200,
+      "elapsed_ms": 711,
+      "pdfs_here": 0,
+      "follow_candidates": 19
     }
   ],
-  "deep_pages_checked": 8,
-  "links_found": 61,
-  "new_links": 61,
+  "listing_errors": [],
+  "deep_pages_checked": 45,
+  "links_found": 561,
+  "new_links": 559,
   "sample_links": [
-    "https://www.niyamasabha.org/codes/15kla/Question%20Notice.pdf",
-    "https://www.niyamasabha.org/codes/16kla/3rd%20session%20prorogation.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/Statutory%20Resolution-09-12-2026.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/The%20Constitution%20(One%20Hundred%20and%20Thirty-second%20Amendment)%20Bill,%202026-%20As%20introduced%20in%20Lok%20Sabha%20(Eng).pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/The%20Constitution(One%20Hundred%20and%20Thirty-second%20Amendment)%20Bill%202026-As%20passed%20by%20both%20Houses(Eng)-1.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/The%20Delimitation%20Bill,%202026-As%20passed%20by%20the%20Houses(Eng).pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/The%20UT%20Laws%20(Amendment)%20Bill%202026-As%20passed%20by%20the%20Houses(English).pdf",
-    "https://www.niyamasabha.org/codes/16kla/bulletins/Part-2/Bulletin%20part%202%20No.128.pdf",
-    "https://www.niyamasabha.org/codes/15kla/Media%20Pass%20Application%202026-28.pdf",
-    "https://www.niyamasabha.org/codes/15kla/madhyamangalkkulla%20ariyippu.pdf"
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_301126(1-30).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_071226(151-180).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_011226(31-60).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_081226(181-210).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/ShortNotice%20Question%20No.2.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_021226(61-90).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/ShortNotice%20Question%20No.1.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_091226(211-240).pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/ShortNotice%20Question%20No.3.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_031226(91-120).pdf"
   ],
   "zero_link_runs": 0,
   "ocr_probe": {
@@ -88,5 +141,21 @@
       }
     ],
     "errors": []
-  }
+  },
+  "alarms": {
+    "site_blocked": false,
+    "layout_changed": false,
+    "ocr_poor": false,
+    "schedule_stale": false
+  },
+  "last_successful_run": "2026-12-18T07:33:09.646480+00:00",
+  "page_budget": 60,
+  "pages_ocrd_last_run": 56,
+  "pdfs_processed_last_run": 6,
+  "queue_remaining": 553,
+  "total_docs_indexed": 9,
+  "total_pages_indexed": 61,
+  "mean_ocr_confidence": 84.93,
+  "low_confidence_page_pct": 3.3,
+  "run_errors": []
 }
