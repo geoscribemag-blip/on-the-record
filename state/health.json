@@ -1,11 +1,11 @@
 {
-  "last_run_at": "2026-12-22T08:25:21.083903+00:00",
+  "last_run_at": "2026-12-23T08:18:24.807611+00:00",
   "reachability": {
-    "checked_at": "2026-12-22T08:20:37.209530+00:00",
+    "checked_at": "2026-12-23T08:11:51.683579+00:00",
     "base_url": "https://www.niyamasabha.org/",
     "reachable": true,
     "status_code": 200,
-    "elapsed_ms": 2176,
+    "elapsed_ms": 1420,
     "final_url": "https://www.niyamasabha.org/",
     "error": null
   },
@@ -13,49 +13,49 @@
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/html/s_qns_html.htm",
       "status_code": 200,
-      "elapsed_ms": 255,
+      "elapsed_ms": 275,
       "pdfs_here": 4,
       "follow_candidates": 9
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/html/u_qns_html.htm",
       "status_code": 200,
-      "elapsed_ms": 1327,
+      "elapsed_ms": 870,
       "pdfs_here": 0,
       "follow_candidates": 37
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_qns_pdf.htm",
       "status_code": 200,
-      "elapsed_ms": 1389,
+      "elapsed_ms": 835,
       "pdfs_here": 13,
       "follow_candidates": 0
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/16kla_3ses_answers.htm",
       "status_code": 200,
-      "elapsed_ms": 1353,
+      "elapsed_ms": 884,
       "pdfs_here": 0,
       "follow_candidates": 6
     },
     {
       "url": "https://www.niyamasabha.org/codes/15kla_proceedings.sessions%20.htm",
       "status_code": 200,
-      "elapsed_ms": 1371,
+      "elapsed_ms": 825,
       "pdfs_here": 0,
       "follow_candidates": 17
     },
     {
       "url": "https://www.niyamasabha.org/codes/15kla/Session_7/submission/15kla_7ses_submission.htm",
       "status_code": 200,
-      "elapsed_ms": 787,
+      "elapsed_ms": 851,
       "pdfs_here": 0,
       "follow_candidates": 0
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla_previous%20sessions%20.htm",
       "status_code": 200,
-      "elapsed_ms": 780,
+      "elapsed_ms": 830,
       "pdfs_here": 0,
       "follow_candidates": 5
     }
@@ -63,18 +63,18 @@
   "listing_errors": [],
   "deep_pages_checked": 45,
   "links_found": 283,
-  "new_links": 113,
+  "new_links": 68,
   "sample_links": [
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00171-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00172-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00173-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00174-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00175-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00176-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00177-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00178-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00179-071226-03-16.pdf",
-    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00180-071226-03-16.pdf"
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00216-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00217-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00218-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00219-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00220-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00221-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00222-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00223-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00224-091226-03-16.pdf",
+    "https://www.niyamasabha.org/codes/16kla/session_3/ans/s00225-091226-03-16.pdf"
   ],
   "zero_link_runs": 0,
   "ocr_probe": {
@@ -127,15 +127,15 @@
     "ocr_poor": false,
     "schedule_stale": false
   },
-  "last_successful_run": "2026-12-22T08:25:21.083903+00:00",
+  "last_successful_run": "2026-12-23T08:18:24.807611+00:00",
   "page_budget": 300,
-  "pages_ocrd_last_run": 12,
+  "pages_ocrd_last_run": 58,
   "pdfs_processed_last_run": 45,
-  "queue_remaining": 68,
-  "total_docs_indexed": 215,
-  "total_pages_indexed": 783,
-  "mean_ocr_confidence": 96.22,
-  "low_confidence_page_pct": 0.8,
+  "queue_remaining": 23,
+  "total_docs_indexed": 260,
+  "total_pages_indexed": 983,
+  "mean_ocr_confidence": 95.89,
+  "low_confidence_page_pct": 0.6,
   "run_errors": [],
-  "pages_indexed_last_run": 147
+  "pages_indexed_last_run": 200
 }
