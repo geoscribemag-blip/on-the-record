@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T08:18:24.807147+00:00",
-  "total_docs": 260,
-  "total_pages": 983,
-  "mean_confidence": 95.89,
+  "generated_at": "2026-12-24T08:13:02.527229+00:00",
+  "total_docs": 283,
+  "total_pages": 1240,
+  "mean_confidence": 96.2,
   "low_confidence_threshold": 70.0,
   "low_confidence_pages": 6,
-  "low_confidence_page_pct": 0.6,
+  "low_confidence_page_pct": 0.5,
   "shards": [
     {
       "id": "16kla_s3",
@@ -16,10 +16,10 @@
       "types": [
         "Question Hour"
       ],
-      "doc_count": 260,
-      "page_count": 983,
-      "size_bytes": 4229193,
-      "mean_confidence": 95.89
+      "doc_count": 283,
+      "page_count": 1240,
+      "size_bytes": 5178616,
+      "mean_confidence": 96.2
     }
   ]
 }
