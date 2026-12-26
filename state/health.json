@@ -1,11 +1,11 @@
 {
-  "last_run_at": "2026-12-25T08:29:40.624749+00:00",
+  "last_run_at": "2026-12-26T08:04:08.491542+00:00",
   "reachability": {
-    "checked_at": "2026-12-25T08:27:24.718028+00:00",
+    "checked_at": "2026-12-26T08:02:06.802040+00:00",
     "base_url": "https://www.niyamasabha.org/",
     "reachable": true,
     "status_code": 200,
-    "elapsed_ms": 2227,
+    "elapsed_ms": 1618,
     "final_url": "https://www.niyamasabha.org/",
     "error": null
   },
@@ -13,49 +13,49 @@
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/html/s_qns_html.htm",
       "status_code": 200,
-      "elapsed_ms": 252,
+      "elapsed_ms": 211,
       "pdfs_here": 4,
       "follow_candidates": 9
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/html/u_qns_html.htm",
       "status_code": 200,
-      "elapsed_ms": 1357,
+      "elapsed_ms": 658,
       "pdfs_here": 0,
       "follow_candidates": 37
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_qns_pdf.htm",
       "status_code": 200,
-      "elapsed_ms": 1262,
+      "elapsed_ms": 1180,
       "pdfs_here": 13,
       "follow_candidates": 0
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/16kla_3ses_answers.htm",
       "status_code": 200,
-      "elapsed_ms": 1363,
+      "elapsed_ms": 641,
       "pdfs_here": 0,
       "follow_candidates": 6
     },
     {
       "url": "https://www.niyamasabha.org/codes/15kla_proceedings.sessions%20.htm",
       "status_code": 200,
-      "elapsed_ms": 1045,
+      "elapsed_ms": 1160,
       "pdfs_here": 0,
       "follow_candidates": 17
     },
     {
       "url": "https://www.niyamasabha.org/codes/15kla/Session_7/submission/15kla_7ses_submission.htm",
       "status_code": 200,
-      "elapsed_ms": 1324,
+      "elapsed_ms": 1127,
       "pdfs_here": 0,
       "follow_candidates": 0
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla_previous%20sessions%20.htm",
       "status_code": 200,
-      "elapsed_ms": 1299,
+      "elapsed_ms": 635,
       "pdfs_here": 0,
       "follow_candidates": 5
     }
@@ -116,7 +116,7 @@
     "ocr_poor": false,
     "schedule_stale": false
   },
-  "last_successful_run": "2026-12-25T08:29:40.624749+00:00",
+  "last_successful_run": "2026-12-26T08:04:08.491542+00:00",
   "page_budget": 300,
   "pages_ocrd_last_run": 0,
   "pdfs_processed_last_run": 0,
