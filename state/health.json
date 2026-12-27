@@ -1,71 +1,50 @@
 {
-  "last_run_at": "2026-12-26T08:04:08.491542+00:00",
+  "last_run_at": "2026-12-27T08:02:58.617430+00:00",
   "reachability": {
-    "checked_at": "2026-12-26T08:02:06.802040+00:00",
+    "checked_at": "2026-12-27T08:02:42.481110+00:00",
     "base_url": "https://www.niyamasabha.org/",
-    "reachable": true,
-    "status_code": 200,
-    "elapsed_ms": 1618,
-    "final_url": "https://www.niyamasabha.org/",
-    "error": null
+    "reachable": false,
+    "status_code": null,
+    "elapsed_ms": 1843,
+    "final_url": null,
+    "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
   },
-  "listing_results": [
+  "listing_results": [],
+  "listing_errors": [
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/html/s_qns_html.htm",
-      "status_code": 200,
-      "elapsed_ms": 211,
-      "pdfs_here": 4,
-      "follow_candidates": 9
+      "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: /codes/16kla/session_3/qns/html/s_qns_html.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/html/u_qns_html.htm",
-      "status_code": 200,
-      "elapsed_ms": 658,
-      "pdfs_here": 0,
-      "follow_candidates": 37
+      "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: /codes/16kla/session_3/qns/html/u_qns_html.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/qns/pdf/s_qns_pdf.htm",
-      "status_code": 200,
-      "elapsed_ms": 1180,
-      "pdfs_here": 13,
-      "follow_candidates": 0
+      "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: /codes/16kla/session_3/qns/pdf/s_qns_pdf.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla/session_3/16kla_3ses_answers.htm",
-      "status_code": 200,
-      "elapsed_ms": 641,
-      "pdfs_here": 0,
-      "follow_candidates": 6
+      "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: /codes/16kla/session_3/16kla_3ses_answers.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
     },
     {
       "url": "https://www.niyamasabha.org/codes/15kla_proceedings.sessions%20.htm",
-      "status_code": 200,
-      "elapsed_ms": 1160,
-      "pdfs_here": 0,
-      "follow_candidates": 17
+      "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: /codes/15kla_proceedings.sessions%20.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
     },
     {
       "url": "https://www.niyamasabha.org/codes/15kla/Session_7/submission/15kla_7ses_submission.htm",
-      "status_code": 200,
-      "elapsed_ms": 1127,
-      "pdfs_here": 0,
-      "follow_candidates": 0
+      "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: /codes/15kla/Session_7/submission/15kla_7ses_submission.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
     },
     {
       "url": "https://www.niyamasabha.org/codes/16kla_previous%20sessions%20.htm",
-      "status_code": 200,
-      "elapsed_ms": 635,
-      "pdfs_here": 0,
-      "follow_candidates": 5
+      "error": "SSLError: HTTPSConnectionPool(host='www.niyamasabha.org', port=443): Max retries exceeded with url: /codes/16kla_previous%20sessions%20.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1018)')))"
     }
   ],
-  "listing_errors": [],
-  "deep_pages_checked": 45,
-  "links_found": 283,
+  "deep_pages_checked": 0,
+  "links_found": 0,
   "new_links": 0,
   "sample_links": [],
-  "zero_link_runs": 0,
+  "zero_link_runs": 1,
   "ocr_probe": {
     "ran_at": "2026-12-18T07:19:11.895990+00:00",
     "dpi": 300,
@@ -111,12 +90,12 @@
     "errors": []
   },
   "alarms": {
-    "site_blocked": false,
+    "site_blocked": true,
     "layout_changed": false,
     "ocr_poor": false,
     "schedule_stale": false
   },
-  "last_successful_run": "2026-12-26T08:04:08.491542+00:00",
+  "last_successful_run": "2026-12-27T08:02:58.617430+00:00",
   "page_budget": 300,
   "pages_ocrd_last_run": 0,
   "pdfs_processed_last_run": 0,
